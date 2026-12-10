@@ -1,0 +1,85 @@
+(version 1)
+;; Arm sandbox for one run, rendered by ctsab/sandbox.py from the private config.
+;; Seatbelt applies the LAST rule that matches, so every re-allow follows its deny
+;; and every exec deny comes last. Paths are real paths (/private/tmp, not /tmp).
+
+(allow default)
+
+;; 1. Reads and writes: the real home, shared temp areas and every private
+;;    folder (workspace, config dirs, memory, oracles, other runs) are closed.
+(deny file-read* file-write* (subpath "@HOME@"))
+@DENY_RW@
+;;    A closed folder's own metadata stays readable (stat, realpath), never its contents.
+@DENY_TOPS@
+
+;; 2. Writes anywhere outside the run are closed (no global installs, no
+;;    edits to the toolchains), except device nodes. Other terminals' devices
+;;    are closed both ways (no writing to, or reading keystrokes from, a
+;;    terminal someone is typing in).
+(deny file-write* (subpath "/"))
+(allow file-write*
+  (literal "/dev/null") (literal "/dev/zero") (literal "/dev/tty")
+  (literal "/dev/dtracehelper") (regex #"^/dev/fd/"))
+(deny file-read* file-write* (regex #"^/dev/ttys[0-9]+$") (regex #"^/dev/tty[p-w][0-9a-f]$"))
+
+;; 3. Re-open what this run needs. The guard hook, every settings file of the
+;;    run's config folder (user settings, the guard's settings, any new
+;;    *settings*.json), the MCP list and the repo's project settings stay
+;;    read-only, and the config folder itself cannot be renamed or removed, so
+;;    nothing in the run can turn the hook off (disableAllHooks) or move it away.
+(allow file-read* file-write* (subpath "@RUN@"))
+(deny file-write*
+  (subpath "@RUN@/config/hooks")
+  (literal "@RUN@/config")
+  (regex #"^@RUN_RE@/config/[^/]*settings[^/]*\.json$")
+  (literal "@RUN@/config/mcp.json")
+  (literal "@RUN@/repo/.claude/settings.json")
+  (literal "@RUN@/repo/.claude/settings.local.json"))
+@ALLOW_RO@
+@ALLOW_RW@
+@ANCESTORS@
+;;    The run's own ancestor folders may be opened (not read beneath), so code that
+;;    walks a path down from / with one open per folder works inside the run.
+;;    The runs root lives outside the real home, so the home is never one of them.
+@ALLOW_WALK@
+
+;; 4. Network: localhost, HTTPS and DNS only. Unix sockets only inside the run.
+;;    Every port already listening on loopback or a wildcard address when the
+;;    profile was rendered is closed (browser debuggers, phone bridges,
+;;    databases, other sessions' servers), so localhost reaches only what the
+;;    run itself starts. The debugger ports (9222, 9229), the phone bridge (5037)
+;;    and the configured extra ports are closed whatever listens at render time;
+;;    no profile is rendered when the listening ports cannot be read.
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote tcp "*:443"))
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+(allow network-outbound (subpath "@RUN@"))
+@DENY_PORTS@
+
+;; 5. Services that read for a process and so bypass the file rules:
+;;    Spotlight, the clipboard, app launching, Apple events, the keychain;
+;;    and the window server, so nothing in the run can draw a window or list
+;;    the windows on the screen, whatever its program is called.
+(deny mach-lookup
+  (global-name "com.apple.metadata.mds")
+  (global-name "com.apple.metadata.mds.legacy")
+  (global-name "com.apple.pasteboard.1")
+  (global-name "com.apple.coreservices.launchservicesd")
+  (global-name "com.apple.coreservices.appleevents")
+  (global-name "com.apple.SecurityServer")
+  (global-name "com.apple.windowserver.active"))
+(deny appleevent-send)
+
+;; 5b. Signals reach only processes in this sandbox: nothing in the run can
+;;     stop or kill another session, an app, or the driver.
+(deny signal)
+(allow signal (target same-sandbox))
+
+;; 6. Programs. Nothing under the real home runs except the pinned CLI; then
+;;    the deny list (GUI launchers, containers, terminal multiplexers, GitHub
+;;    and remote tools, credential readers, Electron, app bundles).
+(deny process-exec* (subpath "@HOME@"))
+(allow process-exec* (subpath "@RUN@"))
+@ALLOW_EXEC@
+@DENY_EXEC@

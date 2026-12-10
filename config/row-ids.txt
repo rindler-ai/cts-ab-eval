@@ -1,0 +1,3 @@
+# Spec row ids (B12, S31, V20, C3...). Scrubbed from comments only; in code they are
+# reported as residual, because ordinary identifiers can look the same.
+\b[BSVC][0-9]{1,4}\b

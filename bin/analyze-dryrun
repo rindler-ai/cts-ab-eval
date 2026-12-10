@@ -1,0 +1,4 @@
+#!/bin/sh
+# analyze-dryrun: see README.md
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+exec /usr/bin/env PYTHONPATH="$HERE" PYTHONDONTWRITEBYTECODE=1 "${CTS_AB_PYTHON:-/usr/bin/python3}" -c 'import sys; from ctsab.analysis import main_dryrun; sys.exit(main_dryrun(sys.argv[1:]))' "$@"

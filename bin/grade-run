@@ -1,0 +1,4 @@
+#!/bin/sh
+# grade-run: see README.md
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+exec /usr/bin/env PYTHONPATH="$HERE" PYTHONDONTWRITEBYTECODE=1 "${CTS_AB_PYTHON:-/usr/bin/python3}" -c 'import sys; from ctsab.oracle import main_grade; sys.exit(main_grade(sys.argv[1:]))' "$@"

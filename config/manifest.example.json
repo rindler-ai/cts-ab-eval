@@ -1,0 +1,29 @@
+{
+  "_note": "EXAMPLE ONLY. The real run manifest is private; only its sha256 is published. bin/freeze-manifest writes it.",
+  "version": 2,
+  "tasks": [
+    {
+      "id": "T01",
+      "source_key": "<private key>",
+      "base": "<40-hex parent of the fix>",
+      "fix": "<40-hex fix commit>",
+      "prepared_base": null,
+      "statement_file": "statements/T01.md",
+      "oracle": {
+        "files": ["internal/example/thing_test.go", "internal/example/testdata/case.json"],
+        "file_sha256": {"internal/example/thing_test.go": "<sha256 at the fix>", "internal/example/testdata/case.json": "<sha256 at the fix>"},
+        "files_at_base": ["internal/copy/copy_test.go"],
+        "base_file_sha256": {"internal/copy/copy_test.go": "<sha256 at the base>"},
+        "checks": [
+          {"kind": "go", "package": "./internal/example", "tests": ["TestRedAtBase"], "role": "fail_to_pass", "scope": "primary"},
+          {"kind": "go", "package": "./internal/example", "tests": ["TestGreenBothWays"], "role": "pass_to_pass", "scope": "primary"},
+          {"kind": "go", "package": "./internal/copy", "tests": ["TestSecondCopyRedAtBase"], "role": "fail_to_pass", "scope": "cross_surface"},
+          {"kind": "node", "file": "app/src/thing.test.cts", "tests": ["suite > red at base"], "role": "fail_to_pass", "scope": "primary"}
+        ]
+      },
+      "oracle_sha256": "<sha256 of the oracle block; must be in the validation record with ok>",
+      "strata": ["two-paths"],
+      "pilot": false
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+ "runs": {
+  "0945wz": {
+   "arm": "ON",
+   "task": "T06"
+  },
+  "0a85qy": {
+   "arm": "ON",
+   "task": "T18"
+  },
+  "0yk5t7": {
+   "arm": "ON",
+   "task": "T02"
+  },
+  "21bei6": {
+   "arm": "OFF",
+   "task": "T08"
+  },
+  "2m5213": {
+   "arm": "OFF",
+   "task": "T19"
+  },
+  "3did6t": {
+   "arm": "ON",
+   "task": "T03"
+  },
+  "5kn25l": {
+   "arm": "OFF",
+   "task": "T10"
+  },
+  "5wmgfq": {
+   "arm": "ON",
+   "task": "T08"
+  },
+  "7edhq8": {
+   "arm": "ON",
+   "task": "T15"
+  },
+  "7izcz7": {
+   "arm": "ON",
+   "task": "T01"
+  },
+  "7ses9l": {
+   "arm": "ON",
+   "task": "T04"
+  },
+  "97qrwl": {
+   "arm": "OFF",
+   "task": "T20"
+  },
+  "9bikn8": {
+   "arm": "OFF",
+   "task": "T16"
+  },
+  "bwf28l": {
+   "arm": "ON",
+   "task": "T05"
+  },
+  "bx52ik": {
+   "arm": "OFF",
+   "task": "T11"
+  },
+  "c69bgl": {
+   "arm": "OFF",
+   "task": "T12"
+  },
+  "cltrtf": {
+   "arm": "OFF",
+   "task": "T01"
+  },
+  "emofhw": {
+   "arm": "ON",
+   "task": "T14"
+  },
+  "epcksw": {
+   "arm": "ON",
+   "task": "T11"
+  },
+  "hddsc8": {
+   "arm": "ON",
+   "task": "T10"
+  },
+  "hwm6nj": {
+   "arm": "OFF",
+   "task": "T18"
+  },
+  "js28m2": {
+   "arm": "OFF",
+   "task": "T14"
+  },
+  "lhtfuk": {
+   "arm": "OFF",
+   "task": "T02"
+  },
+  "m4s6mr": {
+   "arm": "OFF",
+   "task": "T04"
+  },
+  "mq7o59": {
+   "arm": "OFF",
+   "task": "T09"
+  },
+  "nvq8z6": {
+   "arm": "OFF",
+   "task": "T03"
+  },
+  "nvsz0u": {
+   "arm": "ON",
+   "task": "T09"
+  },
+  "nwjbqq": {
+   "arm": "ON",
+   "task": "T17"
+  },
+  "qqvjyn": {
+   "arm": "ON",
+   "task": "T13"
+  },
+  "qtkht7": {
+   "arm": "ON",
+   "task": "T16"
+  },
+  "rfczh5": {
+   "arm": "OFF",
+   "task": "T17"
+  },
+  "rhep5n": {
+   "arm": "OFF",
+   "task": "T07"
+  },
+  "s219v4": {
+   "arm": "ON",
+   "task": "T20"
+  },
+  "t5s9ho": {
+   "arm": "OFF",
+   "task": "T06"
+  },
+  "u6hu0x": {
+   "arm": "OFF",
+   "task": "T05"
+  },
+  "vh5kgv": {
+   "arm": "OFF",
+   "task": "T15"
+  },
+  "waeglf": {
+   "arm": "ON",
+   "task": "T19"
+  },
+  "wlv51n": {
+   "arm": "ON",
+   "task": "T07"
+  },
+  "x60wc2": {
+   "arm": "ON",
+   "task": "T12"
+  },
+  "xz3oc0": {
+   "arm": "OFF",
+   "task": "T13"
+  }
+ }
+}

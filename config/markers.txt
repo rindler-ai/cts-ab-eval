@@ -1,0 +1,13 @@
+# Method markers for the OFF-leak check (bin/marker-grep): one Python regex per line.
+# Only tokens the method itself coins, with 0 hits in every verified base tree (checked
+# per base with `git grep -E` before the pilot), so an OFF agent reading ordinary base
+# files never trips them. Any hit in an OFF run is a leak; that run is rerun once.
+# A hit whose own line occurs verbatim in the run's prepared base is not counted either.
+# The diff scrubber uses these AND config/scrub-words.txt (wider vocabulary, both arms).
+change-through-the-spec
+\bOwner:\s*(CHANGE|ADD|REPLACE)\b
+\bSPEC_OK\b
+\bSPEC_STAGE_OK\b
+\bREPORT_OK\b
+\bnext-owed\b
+\blint-component-spec\b

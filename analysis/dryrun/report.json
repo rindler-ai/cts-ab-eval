@@ -1,0 +1,187 @@
+{
+  "descriptive": {
+    "blinding": {
+      "compromised": false,
+      "grader_1": {
+        "compromised": false,
+        "correct": 12,
+        "decided": 25,
+        "rate": 0.48,
+        "wilson_hi": 0.6650148304964322,
+        "wilson_lo": 0.30031285954112974
+      },
+      "grader_2": {
+        "compromised": false,
+        "correct": 14,
+        "decided": 26,
+        "rate": 0.5384615384615384,
+        "wilson_hi": 0.7124414646960878,
+        "wilson_lo": 0.35457938746858797
+      }
+    },
+    "cross_surface": {
+      "OFF": {
+        "passed": 0,
+        "rows": 0
+      },
+      "ON": {
+        "passed": 0,
+        "rows": 0
+      }
+    },
+    "leak_hits_off": 0,
+    "merge_readiness": {
+      "hi": 1.2431551462651282,
+      "lo": -0.1931551462651282,
+      "mean": 0.525,
+      "n_tasks": 20,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.1661376953125
+    },
+    "p2p_regression_rate": {
+      "OFF": 0.05,
+      "ON": 0.1
+    },
+    "pause_hits": 5,
+    "readiness_weighted_kappa": -0.14143094841930126,
+    "redeclared": {
+      "OFF": 0,
+      "ON": 0
+    },
+    "wall_hit_rate": {
+      "OFF": 0.1,
+      "ON": 0.3
+    }
+  },
+  "dropped_tasks": [],
+  "fleet_rule": {
+    "action": "no change from this rule",
+    "basis": "tokens per resolved task",
+    "cost_per_resolved": {
+      "OFF": {
+        "per_resolved": 81907183.91666667,
+        "resolved": 12,
+        "tokens": 982886207
+      },
+      "ON": {
+        "per_resolved": 74027144.42857143,
+        "resolved": 14,
+        "tokens": 1036380022
+      }
+    },
+    "ratio": 0.9037930604950052,
+    "threshold": 1.3,
+    "triggered": false
+  },
+  "n_planned": 20,
+  "n_tasks": 20,
+  "primary": {
+    "class": "INCONCLUSIVE",
+    "hi": 39.98677234706028,
+    "lo": -19.986772347060285,
+    "mean": 10.0,
+    "n_tasks": 20,
+    "p_method": "exact (dynamic programming)",
+    "p_sign_flip": 0.7265625,
+    "resolve_rate": {
+      "OFF": 60.0,
+      "ON": 70.0
+    },
+    "underpowered_note": false
+  },
+  "runs": {
+    "OFF": 20,
+    "ON": 20
+  },
+  "secondary": {
+    "false_completion": {
+      "hi": 18.88828769228836,
+      "lo": -28.888287692288362,
+      "mean": -5.0,
+      "n_tasks": 20,
+      "p_holm": 1.0,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 1.0
+    },
+    "log_tokens": {
+      "hi": 0.2411587604442333,
+      "lo": -0.1631047040415184,
+      "mean": 0.039027028201357436,
+      "n_tasks": 20,
+      "p_holm": 1.0,
+      "p_method": "Monte Carlo 200000 flips, seed 0",
+      "p_sign_flip": 0.6858865705671472,
+      "ratio": 1.0397985871559474,
+      "ratio_hi": 1.2727230773508087,
+      "ratio_lo": 0.8495022374403693
+    },
+    "two_places": {
+      "hi": 0.8699096159670544,
+      "kappa": 0.21052631578947364,
+      "lo": -45.86990961596705,
+      "mean": -22.5,
+      "n_tasks": 20,
+      "p_holm": 0.280517578125,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.093505859375,
+      "unreliable": true
+    }
+  },
+  "sensitivity": {
+    "leak_or_pause_out": {
+      "class": "INCONCLUSIVE",
+      "hi": 45.638020957752445,
+      "lo": -32.30468762441912,
+      "mean": 6.666666666666667,
+      "n_tasks": 15,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 1.0
+    },
+    "missing_symbol_out": {
+      "class": "INCONCLUSIVE",
+      "hi": 42.626458493730944,
+      "lo": -19.097046729025067,
+      "mean": 11.76470588235294,
+      "n_tasks": 17,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.6875
+    },
+    "newcombe_paired": {
+      "both": 9,
+      "diff": 9.999999999999998,
+      "hi": 34.61929986005696,
+      "lo": -16.49078936483853,
+      "mcnemar_exact_p": 0.7265625,
+      "neither": 3,
+      "off_only": 3,
+      "on_only": 5
+    },
+    "strict_3_of_3": {
+      "class": "INCONCLUSIVE",
+      "hi": 33.9533336566986,
+      "lo": -33.9533336566986,
+      "mean": 0.0,
+      "n_tasks": 20,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 1.0
+    }
+  },
+  "strata": {
+    "parallel-copies": {
+      "hi": 176.75509099164856,
+      "lo": -110.08842432498189,
+      "mean": 33.33333333333333,
+      "n_tasks": 3,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 1.0
+    },
+    "two-paths": {
+      "hi": 123.88506336835667,
+      "lo": -83.88506336835668,
+      "mean": 20.0,
+      "n_tasks": 5,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 1.0
+    }
+  }
+}

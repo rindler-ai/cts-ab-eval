@@ -1,0 +1,28 @@
+DRY RUN on FAKE data with SHUFFLED arm labels (seed 20261203). No real run exists.
+Expected: no systematic effect; the classes below mean nothing.
+
+PRIMARY: hidden-test resolve rate, ON minus OFF (points)
+  tasks 20 of 20 planned; runs ON 20, OFF 20; dropped none
+  resolve rate ON 70.0%  OFF 60.0%
+  difference +10.0 points, 95% CI [-20.0, +40.0], sign-flip p = 0.7266 (exact (dynamic programming))
+  CLASS: INCONCLUSIVE
+  stratum 'two-paths': n=5 diff +20.0 [-83.9, +123.9]
+  stratum 'parallel-copies': n=3 diff +33.3 [-110.1, +176.8]
+SENSITIVITY
+  strict_3_of_3: n=20 diff +0.0 [-34.0, +34.0] -> INCONCLUSIVE
+  missing_symbol_out: n=17 diff +11.8 [-19.1, +42.6] -> INCONCLUSIVE
+  leak_or_pause_out: n=15 diff +6.7 [-32.3, +45.6] -> INCONCLUSIVE
+  newcombe_paired: both 9, ON only 5, OFF only 3, neither 3; diff +10.0 [-16.5, +34.6], McNemar p = 0.7266
+SECONDARY (Holm over three)
+  two_places: diff -22.5 points [-45.9, +0.9], p 0.0935, Holm 0.2805; grader kappa +0.21 (UNRELIABLE)
+  false_completion: diff -5.0 points [-28.9, +18.9], p 1.0000, Holm 1.0000
+  log_tokens: diff +0.039 log ratio [-0.163, +0.241], p 0.6859, Holm 1.0000; ON/OFF tokens x1.04 [0.85, 1.27]
+DESCRIPTIVE
+  merge readiness (0-10) diff +0.53 [-0.19, +1.24]; weighted kappa -0.14
+  oracle build failed on a name the agent's own tests redeclared: ON 0 OFF 0
+  cross-surface rows passed (not in the primary): ON 0/0 OFF 0/0
+  regressions ON 0.10 OFF 0.05; wall hits ON 0.30 OFF 0.10; OFF leak hits 0; pause hits 5
+  blinding grader_1: 12/25 decided guesses right (0.48, Wilson [0.30, 0.67])
+  blinding grader_2: 14/26 decided guesses right (0.54, Wilson [0.35, 0.71])
+FLEET RULE (not YES and ON >= 1.3x tokens per resolved task)
+  ON 7.403e+07 vs OFF 8.191e+07 tokens per resolved (tokens per resolved task); ratio +0.90 -> not triggered: no change from this rule

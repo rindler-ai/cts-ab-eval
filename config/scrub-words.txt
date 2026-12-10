@@ -1,0 +1,10 @@
+# Wider method vocabulary for the diff scrubber only (bin/scrub-diff), applied to comments
+# in BOTH arms so the blind graders cannot tell the arms apart by wording. These also occur
+# in ordinary base text, so they are NOT leak markers (config/markers.txt holds those).
+\bBESIDE\b
+(?i)\bspec rows?\b
+(?i)\btwo independent reviewers\b
+\bSPEC\.md\b
+(?i)\bdeleted, never again\b
+(?i)\bfirst[- ]spec\b
+(?i)\bcomponent spec\b
