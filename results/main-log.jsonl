@@ -1,0 +1,82 @@
+{"event": "order_written", "runs": 40, "seed": "ee3b918c7a9ea5cbb224b517807dace908c5b0aa0c86dfaff1ec6000a26785e8", "t": "2026-12-10 20:34:58"}
+{"event": "start", "n": 1, "run_id": "3a32lq", "supersedes": null, "t": "2026-12-10 20:35:01", "task": "T11"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 76.2, "n": 1, "run_id": "3a32lq", "stopped_at_pause": false, "t": "2026-12-10 21:51:13", "task": "T11"}
+{"event": "start", "n": 2, "run_id": "hnvys8", "supersedes": null, "t": "2026-12-10 21:51:13", "task": "T11"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 25.3, "n": 2, "run_id": "hnvys8", "stopped_at_pause": false, "t": "2026-12-10 22:16:33", "task": "T11"}
+{"event": "start", "n": 3, "run_id": "8vd8k8", "supersedes": null, "t": "2026-12-10 22:16:33", "task": "T17"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 13.3, "n": 3, "run_id": "8vd8k8", "stopped_at_pause": false, "t": "2026-12-10 22:29:49", "task": "T17"}
+{"event": "start", "n": 4, "run_id": "zug4pa", "supersedes": null, "t": "2026-12-10 22:29:49", "task": "T17"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 76.8, "n": 4, "run_id": "zug4pa", "stopped_at_pause": false, "t": "2026-12-10 23:46:39", "task": "T17"}
+{"event": "start", "n": 5, "run_id": "mikemi", "supersedes": null, "t": "2026-12-10 23:46:39", "task": "T06"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 49.0, "n": 5, "run_id": "mikemi", "stopped_at_pause": false, "t": "2026-12-11 00:35:37", "task": "T06"}
+{"event": "start", "n": 6, "run_id": "zuyfam", "supersedes": null, "t": "2026-12-11 00:35:37", "task": "T06"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 16.7, "n": 6, "run_id": "zuyfam", "stopped_at_pause": false, "t": "2026-12-11 00:52:18", "task": "T06"}
+{"event": "start", "n": 7, "run_id": "oq8xq2", "supersedes": null, "t": "2026-12-11 00:52:18", "task": "T21"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 82.7, "n": 7, "run_id": "oq8xq2", "stopped_at_pause": false, "t": "2026-12-11 02:15:03", "task": "T21"}
+{"event": "start", "n": 8, "run_id": "3qymdk", "supersedes": null, "t": "2026-12-11 02:15:03", "task": "T21"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 15.8, "n": 8, "run_id": "3qymdk", "stopped_at_pause": false, "t": "2026-12-11 02:30:48", "task": "T21"}
+{"event": "start", "n": 9, "run_id": "uqbzap", "supersedes": null, "t": "2026-12-11 02:30:48", "task": "T16"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 39.1, "n": 9, "run_id": "uqbzap", "stopped_at_pause": false, "t": "2026-12-11 03:09:55", "task": "T16"}
+{"event": "start", "n": 10, "run_id": "xft71l", "supersedes": null, "t": "2026-12-11 03:09:55", "task": "T16"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 14.4, "n": 10, "run_id": "xft71l", "stopped_at_pause": false, "t": "2026-12-11 03:24:19", "task": "T16"}
+{"event": "start", "n": 11, "run_id": "esxgqc", "supersedes": null, "t": "2026-12-11 03:24:19", "task": "T09"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 7.7, "n": 11, "run_id": "esxgqc", "stopped_at_pause": false, "t": "2026-12-11 03:32:02", "task": "T09"}
+{"event": "start", "n": 12, "run_id": "qxxs9k", "supersedes": null, "t": "2026-12-11 03:32:02", "task": "T09"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 1, "minutes": 66.2, "n": 12, "run_id": "qxxs9k", "stopped_at_pause": false, "t": "2026-12-11 04:38:11", "task": "T09"}
+{"event": "start", "n": 13, "run_id": "c1c42m", "supersedes": null, "t": "2026-12-11 04:38:11", "task": "T12"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 19.4, "n": 13, "run_id": "c1c42m", "stopped_at_pause": false, "t": "2026-12-11 04:57:33", "task": "T12"}
+{"event": "start", "n": 14, "run_id": "vasu84", "supersedes": null, "t": "2026-12-11 04:57:33", "task": "T12"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 61.0, "n": 14, "run_id": "vasu84", "stopped_at_pause": false, "t": "2026-12-11 05:58:35", "task": "T12"}
+{"event": "start", "n": 15, "run_id": "xm34bi", "supersedes": null, "t": "2026-12-11 05:58:35", "task": "T05"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 14.5, "n": 15, "run_id": "xm34bi", "stopped_at_pause": false, "t": "2026-12-11 06:13:03", "task": "T05"}
+{"event": "start", "n": 16, "run_id": "pybjsd", "supersedes": null, "t": "2026-12-11 06:13:03", "task": "T05"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 5, "minutes": 57.9, "n": 16, "run_id": "pybjsd", "stopped_at_pause": false, "t": "2026-12-11 07:10:56", "task": "T05"}
+{"event": "start", "n": 17, "run_id": "ut2gio", "supersedes": null, "t": "2026-12-11 07:10:56", "task": "T23"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 45.0, "n": 17, "run_id": "ut2gio", "stopped_at_pause": false, "t": "2026-12-11 07:55:54", "task": "T23"}
+{"event": "start", "n": 18, "run_id": "6etos1", "supersedes": null, "t": "2026-12-11 07:55:54", "task": "T23"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 10.4, "n": 18, "run_id": "6etos1", "stopped_at_pause": false, "t": "2026-12-11 08:06:16", "task": "T23"}
+{"event": "start", "n": 19, "run_id": "6teb0o", "supersedes": null, "t": "2026-12-11 08:06:16", "task": "T15"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 53.6, "n": 19, "run_id": "6teb0o", "stopped_at_pause": false, "t": "2026-12-11 08:59:51", "task": "T15"}
+{"event": "start", "n": 20, "run_id": "bejncx", "supersedes": null, "t": "2026-12-11 08:59:51", "task": "T15"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 9.0, "n": 20, "run_id": "bejncx", "stopped_at_pause": false, "t": "2026-12-11 09:08:50", "task": "T15"}
+{"event": "start", "n": 21, "run_id": "fy4c1x", "supersedes": null, "t": "2026-12-11 09:08:50", "task": "T19"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 14.1, "n": 21, "run_id": "fy4c1x", "stopped_at_pause": false, "t": "2026-12-11 09:22:53", "task": "T19"}
+{"event": "start", "n": 22, "run_id": "0zzkr9", "supersedes": null, "t": "2026-12-11 09:22:53", "task": "T19"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 84.0, "n": 22, "run_id": "0zzkr9", "stopped_at_pause": false, "t": "2026-12-11 10:46:56", "task": "T19"}
+{"event": "start", "n": 23, "run_id": "5ycsoz", "supersedes": null, "t": "2026-12-11 10:46:56", "task": "T10"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 66.1, "n": 23, "run_id": "5ycsoz", "stopped_at_pause": false, "t": "2026-12-11 11:53:03", "task": "T10"}
+{"event": "start", "n": 24, "run_id": "qog6n3", "supersedes": null, "t": "2026-12-11 11:53:03", "task": "T10"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 13.4, "n": 24, "run_id": "qog6n3", "stopped_at_pause": false, "t": "2026-12-11 12:06:27", "task": "T10"}
+{"event": "start", "n": 25, "run_id": "chbrs1", "supersedes": null, "t": "2026-12-11 12:06:27", "task": "T22"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 50.3, "n": 25, "run_id": "chbrs1", "stopped_at_pause": false, "t": "2026-12-11 12:56:45", "task": "T22"}
+{"event": "start", "n": 26, "run_id": "q1aoek", "supersedes": null, "t": "2026-12-11 12:56:45", "task": "T22"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 42.9, "n": 26, "run_id": "q1aoek", "stopped_at_pause": false, "t": "2026-12-11 13:39:37", "task": "T22"}
+{"event": "start", "n": 27, "run_id": "40czdj", "supersedes": null, "t": "2026-12-11 13:39:37", "task": "T24"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 61.1, "n": 27, "run_id": "40czdj", "stopped_at_pause": false, "t": "2026-12-11 14:40:41", "task": "T24"}
+{"event": "start", "n": 28, "run_id": "zua7y3", "supersedes": null, "t": "2026-12-11 14:40:41", "task": "T24"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 22.0, "n": 28, "run_id": "zua7y3", "stopped_at_pause": false, "t": "2026-12-11 15:02:42", "task": "T24"}
+{"event": "start", "n": 29, "run_id": "9m2zpm", "supersedes": null, "t": "2026-12-11 15:02:42", "task": "T18"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 44.0, "n": 29, "run_id": "9m2zpm", "stopped_at_pause": false, "t": "2026-12-11 15:46:42", "task": "T18"}
+{"event": "start", "n": 30, "run_id": "skegix", "supersedes": null, "t": "2026-12-11 15:46:42", "task": "T18"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 14.5, "n": 30, "run_id": "skegix", "stopped_at_pause": false, "t": "2026-12-11 16:01:12", "task": "T18"}
+{"event": "start", "n": 31, "run_id": "2wqfw7", "supersedes": null, "t": "2026-12-11 16:01:12", "task": "T04"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 60.5, "n": 31, "run_id": "2wqfw7", "stopped_at_pause": false, "t": "2026-12-11 17:01:41", "task": "T04"}
+{"event": "start", "n": 32, "run_id": "tehlyj", "supersedes": null, "t": "2026-12-11 17:01:41", "task": "T04"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 13.2, "n": 32, "run_id": "tehlyj", "stopped_at_pause": false, "t": "2026-12-11 17:14:52", "task": "T04"}
+{"event": "start", "n": 33, "run_id": "81sbby", "supersedes": null, "t": "2026-12-11 17:14:52", "task": "T03"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 11.0, "n": 33, "run_id": "81sbby", "stopped_at_pause": false, "t": "2026-12-11 17:25:53", "task": "T03"}
+{"event": "start", "n": 34, "run_id": "ot1mak", "supersedes": null, "t": "2026-12-11 17:25:53", "task": "T03"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 31.2, "n": 34, "run_id": "ot1mak", "stopped_at_pause": false, "t": "2026-12-11 17:57:07", "task": "T03"}
+{"event": "start", "n": 35, "run_id": "x8tbum", "supersedes": null, "t": "2026-12-11 17:57:07", "task": "T14"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 12.8, "n": 35, "run_id": "x8tbum", "stopped_at_pause": false, "t": "2026-12-11 18:09:53", "task": "T14"}
+{"event": "start", "n": 36, "run_id": "ihaicl", "supersedes": null, "t": "2026-12-11 18:09:53", "task": "T14"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 45.7, "n": 36, "run_id": "ihaicl", "stopped_at_pause": false, "t": "2026-12-11 18:55:32", "task": "T14"}
+{"event": "start", "n": 37, "run_id": "ly1xzv", "supersedes": null, "t": "2026-12-11 18:55:32", "task": "T02"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 59.3, "n": 37, "run_id": "ly1xzv", "stopped_at_pause": false, "t": "2026-12-11 19:54:52", "task": "T02"}
+{"event": "start", "n": 38, "run_id": "4izxw8", "supersedes": null, "t": "2026-12-11 19:54:52", "task": "T02"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 10.6, "n": 38, "run_id": "4izxw8", "stopped_at_pause": false, "t": "2026-12-11 20:05:28", "task": "T02"}
+{"event": "start", "n": 39, "run_id": "00hl7n", "supersedes": null, "t": "2026-12-11 20:05:28", "task": "T07"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 70.5, "n": 39, "run_id": "00hl7n", "stopped_at_pause": false, "t": "2026-12-11 21:15:56", "task": "T07"}
+{"event": "start", "n": 40, "run_id": "dlkie1", "supersedes": null, "t": "2026-12-11 21:15:56", "task": "T07"}
+{"event": "done", "grade": "graded", "infra": null, "killed_at_wall": false, "leak": false, "mem_kills": 0, "minutes": 7.7, "n": 40, "run_id": "dlkie1", "stopped_at_pause": false, "t": "2026-12-11 21:23:40", "task": "T07"}
+{"event": "main_complete", "t": "2026-12-11 21:23:40"}

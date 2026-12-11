@@ -1,0 +1,25 @@
+PRIMARY: hidden-test resolve rate, ON minus OFF (points)
+  tasks 20 of 20 planned; runs ON 20, OFF 20; dropped none
+  resolve rate ON 65.0%  OFF 70.0%
+  difference -5.0 points, 95% CI [-15.5, +5.5], sign-flip p = 1.0000 (exact (dynamic programming))
+  CLASS: NO LARGE BENEFIT
+  stratum 'two-paths': n=4 diff -25.0 [-104.6, +54.6]
+  stratum 'parallel-copies': n=2 diff +0.0 [+0.0, +0.0]
+SENSITIVITY
+  strict_3_of_3: n=20 diff -5.0 [-15.5, +5.5] -> NO LARGE BENEFIT
+  missing_symbol_out: n=19 diff -5.3 [-16.3, +5.8] -> NO LARGE BENEFIT
+  leak_or_pause_out: n=20 diff -5.0 [-15.5, +5.5] -> NO LARGE BENEFIT
+  newcombe_paired: both 13, ON only 0, OFF only 1, neither 6; diff -5.0 [-15.6, +5.2], McNemar p = 1.0000
+SECONDARY (Holm over three)
+  two_places: diff -12.5 points [-33.8, +8.8], p 0.3750, Holm 0.7500; grader kappa +0.92; blinding compromised
+  false_completion: diff +0.0 points [-15.2, +15.2], p 1.0000, Holm 1.0000
+  log_tokens: diff +1.825 log ratio [+1.511, +2.138], p 0.0000, Holm 0.0000; ON/OFF tokens x6.20 [4.53, 8.48]
+DESCRIPTIVE
+  merge readiness (0-10) diff -1.12 [-1.60, -0.65]; weighted kappa +0.85; blinding compromised
+  oracle build failed on a name the agent's own tests redeclared: ON 0 OFF 0
+  cross-surface rows passed (not in the primary): ON 0/1 OFF 0/1
+  regressions ON 0.10 OFF 0.15; wall hits ON 0.00 OFF 0.00; OFF leak hits 0; pause hits 0
+  blinding grader_1: 15/31 decided guesses right (0.48, Wilson [0.32, 0.65])
+  blinding grader_2: 22/31 decided guesses right (0.71, Wilson [0.53, 0.84]) COMPROMISED
+FLEET RULE (not YES and ON >= 1.3x tokens per resolved task)
+  ON 1.209e+08 vs OFF 2.064e+07 tokens per resolved (tokens per resolved task); ratio +5.86 -> TRIGGERED: the method leaves the default; its tool-enforced checks stay

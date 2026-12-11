@@ -1,6 +1,8 @@
 # cts-ab-eval
 
-A harness for one pre-registered, blind A/B: coding agents with an engineering method ON vs OFF, on frozen past bug fixes, scored by each fix's own hidden tests. The protocol is in [PREREG.md](PREREG.md) (a draft until signed).
+A harness for one pre-registered, blind A/B: coding agents with an engineering method ON vs OFF, on frozen past bug fixes, scored by each fix's own hidden tests. The protocol is in [PREREG.md](PREREG.md), signed 2026-12-10 (tag `prereg-2026-12-10`).
+
+**Result (2026-12-11): no large benefit.** ON 65% vs OFF 70% of 20 real fixes resolved, −5.0 points [−15.5, +5.5]; ON processed 5.86x the tokens per resolved task, so the pre-set fleet rule removes the method from its owner's default. Everything, with the deviations, is in [RESULTS.md](RESULTS.md).
 
 **Nothing private lives here.** Every repository path, product name, test name, task and credential comes from a private config file and a private task manifest passed at run time (`--config`). [config/eval.example.json](config/eval.example.json) and [config/manifest.example.json](config/manifest.example.json) show their shape with placeholders. The task list is referenced only by its sha256.
 
