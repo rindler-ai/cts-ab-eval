@@ -182,6 +182,11 @@ def scrub_section(sec: list[str], markers, rowids) -> tuple[list[str], dict]:
                 continue
             stats["trailing_removed"] += 1
             body = code
+            # The kept text is this split's code, verbatim. Splitting it again is not the same split when an
+            # inline /* */ comment sits before the removed // one (main run, 12-11), so it is not re-split.
+            after_code.append(sign + code.strip())
+            hunk_lines.append(sign + body + "\n")
+            continue
         after_code.append(sign + split_comment(body, lang)[0].strip())
         hunk_lines.append(sign + body + "\n")
     flush()

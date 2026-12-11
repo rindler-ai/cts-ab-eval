@@ -82,6 +82,19 @@ class ScrubTest(unittest.TestCase):
         out2, _ = scrub.scrub(DIFF)
         self.assertEqual(self.out, out2)
 
+    def test_inline_block_comment_before_marker_comment(self):
+        # Main run 12-11: an inline /** */ cast before a trailing marker comment raised "scrubber changed code".
+        d = ("diff --git a/r.js b/r.js\n--- a/r.js\n+++ b/r.js\n@@ -1,1 +1,1 @@\n"
+             "-a || /** @type {W} */ (window).f?.(s); // B3 old\n"
+             "+a || /** @type {W} */ (window).g?.(s); // B3 owner\n")
+        out, rep = scrub.scrub(d)
+        self.assertIn("-a || /** @type {W} */ (window).f?.(s);\n", out)
+        self.assertIn("+a || /** @type {W} */ (window).g?.(s);\n", out)
+        self.assertNotIn("B3", out)
+        self.assertEqual(rep["trailing_removed"], 2)
+        self.assertEqual(scrub.scrub_file_text("r.js", "a || /** @type {W} */ (window).g?.(s); // B3 owner\n"),
+                         "a || /** @type {W} */ (window).g?.(s);\n")
+
     def test_file_text(self):
         t = scrub.scrub_file_text("a.go", "x := 1 // S3 row\n// BESIDE note\nkeep()\n")
         self.assertEqual(t, "x := 1\nkeep()\n")
