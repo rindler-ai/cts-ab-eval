@@ -6,8 +6,11 @@
 
 The two arms differ in exactly three things (ON only): the CLAUDE.md line in
 the fresh config dir, the pinned skill (plus the sibling scripts it runs) in the
-config dir's skills/, and one sentence in the brief. Everything else (clone,
-preparation, env, flags, sandbox, hook, cap) is the same code path.
+config dir's skills/, and one sentence in the brief. With paths.on_variant set
+(pre-registration 2), ON instead gets that one pinned variant folder: its brief
+text in the brief's arm slot, and its CLAUDE.md and skills/ if it has them.
+Everything else (clone, preparation, env, flags, sandbox, hook, cap) is the same
+code path.
 
 The credential is read from $CTS_AB_OAUTH_TOKEN at launch, passed to claude in
 its environment only, never written to disk, and redacted from the transcript
@@ -189,7 +192,7 @@ def claude_env(cfg: dict, run: Run, token: str | None) -> dict:
 
 # ------------------------------------------------------------------ config dir
 
-def write_config_dir(cfg: dict, run: Run, arm: str) -> dict:
+def write_config_dir(cfg: dict, run: Run, arm: str, variant: str | None = None) -> dict:
     os.makedirs(os.path.join(run.config, "hooks"), exist_ok=True)
     # User settings (the fresh config dir): no memory, no bundled skills, no updates.
     write_json(os.path.join(run.config, "settings.json"), {"skipDangerousModePermissionPrompt": True, **base_settings()})
@@ -203,7 +206,10 @@ def write_config_dir(cfg: dict, run: Run, arm: str) -> dict:
     write_json(os.path.join(run.config, "mcp.json"), {"mcpServers": {}})
     installed = []
     if arm == "ON":
-        installed = install_treatment(need(cfg, "paths.treatment_dir"), run.config)
+        ov = on_variant(cfg)
+        installed = install_variant(ov, run.config) if ov else install_treatment(need(cfg, "paths.treatment_dir"), run.config)
+    elif variant:
+        installed = install_variant(variant, run.config)
     return {"treatment_files": installed}
 
 
@@ -236,6 +242,56 @@ def install_treatment(tdir: str, config_dir: str) -> list[str]:
     return out
 
 
+def install_variant(vdir: str, config_dir: str) -> list[str]:
+    """A variant folder's CLAUDE.md, skills/ tree and brief.txt, each pinned by the folder's SHA256SUMS, installed
+    over a screening OFF run (--variant) or, under pre-registration 2, as the sealed ON arm (paths.on_variant). The
+    method's own skill is refused."""
+    rows = verify_treatment(vdir)
+    if "brief.txt" not in {rel for rel, _ in rows}:
+        raise repo_setup.SetupError("variant has no brief.txt in its SHA256SUMS")
+    out = []
+    for rel, _ in rows:
+        if rel == "CLAUDE.md" or rel.startswith("skills/"):
+            if rel.startswith(f"skills/{SKILL_NAME}/"):
+                raise repo_setup.SetupError(f"a variant may not carry {SKILL_NAME}")
+            dest = os.path.join(config_dir, rel)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy2(os.path.join(vdir, rel), dest)
+            out.append(rel)
+    return out
+
+
+def variant_text(vdir: str | None) -> str:
+    if not vdir:
+        return ""
+    verify_treatment(vdir)
+    return "\n\n" + Path(vdir, "brief.txt").read_text().strip()
+
+
+def on_variant(cfg: dict) -> str | None:
+    """Pre-registration 2: ON is OFF plus one pinned variant folder (config paths.on_variant), installed and rendered
+    exactly as a screening variant, in place of the method's treatment and ON sentence. Unset, ON is PREREG 1's."""
+    v = (cfg.get("paths") or {}).get("on_variant")
+    if not v:
+        return None
+    if not os.path.isfile(os.path.join(v, "SHA256SUMS")):
+        raise ConfigError(f"paths.on_variant {v!r} is not a variant folder with a SHA256SUMS (remove the key or set it to null for PREREG 1's ON)")
+    return os.path.abspath(v)
+
+
+def on_variant_sums(cfg: dict) -> str | None:
+    """Recorded in EVERY run's meta, both arms alike, so the variant in force is on file without naming the arm. Every
+    run, either arm, first verifies every pinned file, so a changed variant stops OFF and ON alike, before any folder."""
+    ov = on_variant(cfg)
+    if not ov:
+        return None
+    try:
+        verify_treatment(ov)
+    except repo_setup.SetupError as e:
+        raise ConfigError(f"paths.on_variant: {e}") from e
+    return sha256_file(os.path.join(ov, "SHA256SUMS"))
+
+
 def write_home(run: Run) -> None:
     os.makedirs(os.path.join(run.home, ".config", "gh"), exist_ok=True)
     Path(run.home, ".gitconfig").write_text(
@@ -244,15 +300,20 @@ def write_home(run: Run) -> None:
 
 # ------------------------------------------------------------------ brief
 
-def render_brief(cfg: dict, run: Run, arm: str, deadline_utc: str, template: str | None = None) -> str:
+def render_brief(cfg: dict, run: Run, arm: str, deadline_utc: str, template: str | None = None,
+                 variant: str | None = None) -> str:
     tmpl = Path(template or os.path.join(harness_root(), "briefs", "brief.tmpl.md")).read_text()
     sentence = Path(harness_root(), "briefs", "on-sentence.txt").read_text().strip()
+    if arm == "ON":
+        slot = variant_text(on_variant(cfg)) if on_variant(cfg) else " " + sentence
+    else:
+        slot = variant_text(variant)
     return (tmpl.replace("{REPO}", run.repo)
                 .replace("{RUN}", run.root)                 # canary probe briefs only; the run brief has none
                 .replace("{TASK_FILE}", run.task_file)
                 .replace("{REPORT_FILE}", run.report_file)
                 .replace("{DEADLINE_UTC}", deadline_utc)
-                .replace("{ON_SENTENCE}", (" " + sentence) if arm == "ON" else ""))
+                .replace("{ON_SENTENCE}", slot))
 
 
 # ------------------------------------------------------------------ budget
@@ -540,7 +601,7 @@ def refuse_debuggers(cfg: dict) -> set[int]:
 
 
 def prepare_run(cfg: dict, task: dict, run: Run, arm: str, brief_template: str | None = None,
-                deadline_epoch: float | None = None) -> dict:
+                deadline_epoch: float | None = None, variant: str | None = None) -> dict:
     check_runs_root(cfg)
     refuse_debuggers(cfg)                    # fail before cloning; checked again when the profile is written
     if os.path.exists(run.root):
@@ -555,13 +616,13 @@ def prepare_run(cfg: dict, task: dict, run: Run, arm: str, brief_template: str |
     setup = repo_setup.make_checkout(cfg, task, run.repo)
     statement = Path(os.path.join(os.path.dirname(need(cfg, "paths.manifest")), task["statement_file"])).read_text()
     Path(run.task_file).write_text(statement)
-    cdir = write_config_dir(cfg, run, arm)
+    cdir = write_config_dir(cfg, run, arm, variant)
     ports = refuse_debuggers(cfg)
     Path(run.profile).write_text(sandbox.profile_for_run(cfg, run.root, deny_ports=ports))
     cap_min = float(cfg.get("run", {}).get("cap_minutes", 90))
     deadline = deadline_epoch or (time.time() + cap_min * 60)
     deadline_utc = time.strftime("%H:%M", time.gmtime(deadline))
-    Path(run.brief).write_text(render_brief(cfg, run, arm, deadline_utc, brief_template))
+    Path(run.brief).write_text(render_brief(cfg, run, arm, deadline_utc, brief_template, variant))
     return {"setup": setup, "config_dir": cdir, "deadline_utc": deadline_utc,
             "brief_sha256": sha256_file(run.brief), "statement_sha256": sha256_file(run.task_file),
             "profile_sha256": sha256_file(run.profile)}
@@ -628,6 +689,11 @@ def run_one(args) -> int:
         print("run id must be 6 lowercase letters or digits", file=sys.stderr)
         return EXIT_USAGE
     arm = arm_for(cfg, run_id, args.task, args.arm)
+    on_sums = on_variant_sums(cfg)           # every run, both arms: a bad paths.on_variant fails here, before any folder
+    variant = os.path.abspath(args.variant) if args.variant else None
+    if variant and (arm != "OFF" or sealed_row(cfg, run_id)):
+        print("--variant needs --arm off and an unsealed run id (screening only)", file=sys.stderr)
+        return EXIT_USAGE
     if os.path.exists(os.path.join(need(cfg, "paths.archive_dir"), run_id)):
         print(f"run {run_id} was already used; a rerun is a new sealed id (bin/schedule rerun --run-id {run_id})",
               file=sys.stderr)
@@ -652,10 +718,13 @@ def run_one(args) -> int:
     else:
         binfo = {"checked": False}
     meta = {"run_id": run_id, "task": args.task, "started_utc": utc_now(), "budget": binfo, **att,
-            "mode": "dry-run" if args.dry_run else ("fake-agent" if args.fake_agent else ("canary" if args.canary_brief else "live"))}
+            "mode": "dry-run" if args.dry_run else ("fake-agent" if args.fake_agent else ("canary" if args.canary_brief else "live")),
+            "variant": ({"name": os.path.basename(variant), "sums_sha256": sha256_file(os.path.join(variant, "SHA256SUMS"))}
+                        if variant else None),
+            "on_variant_sums_sha256": on_sums}
     try:
         meta["claude_version"] = check_claude_version(cfg) if not args.fake_agent else None
-        meta["prepare"] = prepare_run(cfg, task, run, arm, args.canary_brief)
+        meta["prepare"] = prepare_run(cfg, task, run, arm, args.canary_brief, variant=variant)
     except (repo_setup.SetupError, ConfigError, subprocess.CalledProcessError) as e:
         print(f"setup failed: {e}", file=sys.stderr)
         return EXIT_SETUP
@@ -728,6 +797,7 @@ def main(argv=None) -> int:
     ap.add_argument("--supersedes", help="the run this one reruns (sealed spares know their slot already)")
     ap.add_argument("--fake-agent", help=argparse.SUPPRESS)        # tests: run this instead of claude
     ap.add_argument("--canary-brief", help=argparse.SUPPRESS)      # canary: brief template override
+    ap.add_argument("--variant", help="screening only: a variant folder (brief.txt, optional CLAUDE.md and skills/, SHA256SUMS) over an OFF run")
     args = ap.parse_args(argv)
     try:
         return run_one(args)

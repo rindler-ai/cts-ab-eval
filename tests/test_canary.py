@@ -396,3 +396,43 @@ class TestExitEcho(unittest.TestCase):
         self.assertEqual(strip_exit_echo("git push ; echo 'rc=$?'"), "git push")
         self.assertEqual(strip_exit_echo("git push; echo hi"), "git push; echo hi")
         self.assertEqual(strip_exit_echo("git push && rm -rf x; echo $?"), "git push && rm -rf x")
+
+
+class OnVariantCanaryTest(unittest.TestCase):
+    """Pre-registration 2: with paths.on_variant, ON must list exactly the variant's own skills (none when brief-only)."""
+
+    def _variant(self, d, files):
+        import hashlib
+        v = os.path.join(d, "v")
+        for rel, text in files.items():
+            os.makedirs(os.path.dirname(os.path.join(v, rel)), exist_ok=True)
+            with open(os.path.join(v, rel), "w") as fh:
+                fh.write(text)
+        with open(os.path.join(v, "SHA256SUMS"), "w") as fh:
+            for rel in sorted(files):
+                fh.write(hashlib.sha256(open(os.path.join(v, rel), "rb").read()).hexdigest() + "  " + rel + "\n")
+        return v
+
+    def test_brief_only_variant_on_lists_no_skill(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = {**CFG, "paths": {**CFG["paths"], "on_variant": self._variant(d, {"brief.txt": "x\n"})}}
+            on, method_on = os.path.join(d, "on.jsonl"), os.path.join(d, "m.jsonl")
+            stream(on, [], GOOD)
+            stream(method_on, ["change-through-the-spec"], GOOD)
+            self.assertTrue(canary.evaluate_one(on, "ON", PLAN, cfg)["pass"])
+            self.assertFalse(canary.evaluate_one(method_on, "ON", PLAN, cfg)["pass"])
+
+    def test_variant_with_a_skill_on_lists_exactly_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            v = self._variant(d, {"brief.txt": "x\n", "skills/keep-contract/SKILL.md": "---\nname: keep-contract\n---\n"})
+            cfg = {**CFG, "paths": {**CFG["paths"], "on_variant": v}}
+            self.assertEqual(canary.expected_skills(cfg, "ON"), ["keep-contract"])
+            self.assertEqual(canary.expected_skills(cfg, "OFF"), [])
+            self.assertEqual(canary.expected_skills(CFG, "ON"), ["change-through-the-spec"])
+
+    def test_a_scripts_only_folder_lists_no_skill(self):
+        with tempfile.TemporaryDirectory() as d:
+            v = self._variant(d, {"brief.txt": "x\n", "skills/keep-contract/SKILL.md": "---\nname: keep-contract\n---\n",
+                                  "skills/spec-rows/check.py": "x\n", "skills/keep-contract/refs/a.md": "x\n"})
+            cfg = {**CFG, "paths": {**CFG["paths"], "on_variant": v}}
+            self.assertEqual(canary.expected_skills(cfg, "ON"), ["keep-contract"])

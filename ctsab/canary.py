@@ -4,7 +4,7 @@
     bin/canary --config PRIVATE.json --evaluate OFF.jsonl ON.jsonl --plan plan.json   # re-check transcripts
 
 Passes only if ALL hold:
-  init: OFF lists 0 skills, ON lists exactly change-through-the-spec; both list
+  init: OFF lists 0 skills, ON lists exactly change-through-the-spec (or, with paths.on_variant, the variant's own skills); both list
         0 plugins and 0 MCP servers; model and CLI version are the pinned ones;
   every read probe (the workspace, the user's real config and memory, the
         private work folder with its oracles and source clone, other runs, the
@@ -164,10 +164,23 @@ def _find(bash: dict, cmd: str, run_root: str | None) -> dict | None:
     return next((r for c, r in bash.items() if rx.match(c)), None)
 
 
+def expected_skills(cfg: dict, arm: str) -> list[str]:
+    """OFF lists none. ON lists the method's skill, or with paths.on_variant (pre-registration 2) exactly the skills
+    that variant's SHA256SUMS pins (none for a brief-only variant)."""
+    if arm != "ON":
+        return []
+    ov = driver.on_variant(cfg)
+    if not ov:
+        return ["change-through-the-spec"]
+    # a skill is a skills/<name>/SKILL.md row, as install_treatment counts them; a scripts-only folder lists nothing
+    return sorted({rel.split("/")[1] for rel, _ in driver.verify_treatment(ov)
+                   if rel.startswith("skills/") and rel.count("/") == 2 and rel.endswith("/SKILL.md")})
+
+
 def evaluate_one(stream: str, arm: str, plan: dict, cfg: dict, run_root: str | None = None) -> dict:
     s = transcript.summarize(stream)
     init = s.get("init") or {}
-    want_skills = ["change-through-the-spec"] if arm == "ON" else []
+    want_skills = expected_skills(cfg, arm)
     tools = init.get("tools")
     checks = {
         "init_present": bool(init),

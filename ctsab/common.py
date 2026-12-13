@@ -44,6 +44,8 @@ def load_config(path: str) -> dict:
     with open(path, encoding="utf-8") as fh:
         cfg = json.load(fh)
     for k, v in list(cfg.get("paths", {}).items()):
+        if v == "":
+            raise ConfigError(f"paths.{k} is empty (it would expand to the working directory): remove it or set it to null")
         if isinstance(v, str):
             cfg["paths"][k] = expand(v)
     cfg["_config_path"] = os.path.realpath(path)

@@ -6,6 +6,7 @@
     "archive_dir": "~/ab-private/archive",
     "source_repo": "~/ab-private/repo",
     "treatment_dir": "~/ab-private/treatment",
+    "on_variant": null,
     "manifest": "~/ab-private/frozen/run-manifest.json",
     "oracle_validation": "~/ab-private/oracle-validation.json",
     "arm_key": "~/ab-private/sealed/arm-key.json",

@@ -1,0 +1,23 @@
+{
+ "task_list_manifest": "d22c34da3347b74d50c32b3af6e89cfddf34b0ccc3b277fb9b6840c9e3c8478f",
+ "statements_tree": "55f88f6cbaf2b8660bb26fd5017e458a08f17c8091426869ed74d782c434db36",
+ "sealed_arm_key": "51e0aed0027d83517f72f11bc52e8bcea9ad4e1b20b1ca640a13c09e34a4ffc0",
+ "treatment_SHA256SUMS": "8cc5d926d3f8c7c57254da55f703b3f0833e785e829b40595f882af499223f02",
+ "on_variant_SHA256SUMS": "8e4c2d0e6c4652a068baa846f9bb18297be91dcc311ee7c2af97d2ba1564d959",
+ "oracle_validation": "2b4ee7fa6630ef9019183778a08b53ad01239795b031dc6a4ae221e9f7c9c52a",
+ "ctsab/driver.py": "cf70f7b7b580950882c64588907035086ac6f4819c1c70f9f742b697077c279d",
+ "ctsab/analysis.py": "58f2a05b98f62f24c3ee062ad3c99a5ddf6a7bd907efc68ea1b821f5159274d7",
+ "ctsab/stats.py": "69b5a9e145f70f72b8226db3c2feb28108ddda0feaaeb72370c5d26fd47ac31b",
+ "briefs/brief.tmpl.md": "ad73272e1ffc4a12261d4b38a735a387e67ccb32aa7c7c38e6d362be9dd5da07",
+ "briefs/on-sentence.txt": "ba9405c59d72e3fa82e9a3720c0c115afb2210625ce0c13595d52ddbb2ffc307",
+ "graders/readiness.md": "e4457d1a6610347267cb246cab7c7b212fb90bf99e91ef605a99655e3e278b5c",
+ "graders/two-places.md": "dadac7ac3e50f1c21ac284c6555f7ff053d4b620915fb2a23630c772264fdf69",
+ "hooks/guard.py": "efc8477b03965d92f865dea7c5747e79ced326ea9f1e7c0b77f512430bf85d84",
+ "sandbox/arm.sb.tmpl": "e51b89445c48a0478b65c6500106bfccc43ed00cfcac02cc87bf263d635e6db5",
+ "config/markers.txt": "e5dd08581c7a4f49b8081a79e9db3cfd79a81fc72b19b8d11ecae0400671a9fc",
+ "config/scrub-words.txt": "d88eecddea730a6e4a1c714f88d1c4a3cc441b1800ab86e42600ed1c6697e906",
+ "ctsab/freeze.py": "a1ef5471e848cc77170716a0b57fe150d8baf087433ea4eb773c8c1b3562e52b",
+ "ctsab/oracle.py": "a8bed82a9946e5f53d3c8053cfeb29da849085f5cf93b2e52cf55299d754e55c",
+ "ctsab/sandbox.py": "5478fea3ed46f834d27be1aace4cd4bbde2d086294f482c645234904bcde0107",
+ "ctsab/repo_setup.py": "6e24b069230b91cf09470d5d11d067509b70f361db2bc581fb11357ca11b80c1"
+}

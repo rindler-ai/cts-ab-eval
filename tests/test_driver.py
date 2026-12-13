@@ -241,3 +241,165 @@ class RerunGateTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VariantTest(unittest.TestCase):
+    """Screening variants: an OFF run plus pinned brief text, CLAUDE.md and skills; the registered arms unchanged."""
+
+    @staticmethod
+    def _variant(root, files):
+        import hashlib
+        v = os.path.join(root, "v1-contract")
+        for rel, text in files.items():
+            p = os.path.join(v, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as fh:
+                fh.write(text)
+        with open(os.path.join(v, "SHA256SUMS"), "w") as fh:
+            for rel in sorted(files):
+                fh.write(hashlib.sha256(open(os.path.join(v, rel), "rb").read()).hexdigest() + "  " + rel + "\n")
+        return v
+
+    def test_variant_installs_pinned_files_and_appends_its_brief(self):
+        with tempfile.TemporaryDirectory() as d:
+            v = self._variant(d, {"brief.txt": "Keep the existing contract.\n", "CLAUDE.md": "rule\n",
+                                  "skills/keep-contract/SKILL.md": "---\nname: keep-contract\n---\n"})
+            cfgdir = os.path.join(d, "config")
+            os.makedirs(cfgdir)
+            got = driver.install_variant(v, cfgdir)
+            self.assertEqual(sorted(got), ["CLAUDE.md", "skills/keep-contract/SKILL.md"])
+            self.assertTrue(os.path.exists(os.path.join(cfgdir, "skills", "keep-contract", "SKILL.md")))
+            self.assertEqual(driver.variant_text(v), "\n\nKeep the existing contract.")
+            self.assertEqual(driver.variant_text(None), "")
+
+    def test_a_changed_file_or_the_method_skill_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            v = self._variant(d, {"brief.txt": "x\n"})
+            with open(os.path.join(v, "brief.txt"), "a") as fh:
+                fh.write("edited\n")
+            with self.assertRaises(driver.repo_setup.SetupError):
+                driver.variant_text(v)
+        with tempfile.TemporaryDirectory() as d:
+            v = self._variant(d, {"brief.txt": "x\n", f"skills/{driver.SKILL_NAME}/SKILL.md": "m\n"})
+            os.makedirs(os.path.join(d, "config"))
+            with self.assertRaises(driver.repo_setup.SetupError):
+                driver.install_variant(v, os.path.join(d, "config"))
+        with tempfile.TemporaryDirectory() as d:
+            v = self._variant(d, {"CLAUDE.md": "x\n"})
+            os.makedirs(os.path.join(d, "config"))
+            with self.assertRaises(driver.repo_setup.SetupError):
+                driver.install_variant(v, os.path.join(d, "config"))
+
+
+class OnVariantTest(unittest.TestCase):
+    """Pre-registration 2: with paths.on_variant, a sealed ON run is OFF plus that pinned variant, never the method;
+    without it, both registered arms render exactly as before."""
+
+    def _setup(self, d, on_variant):
+        import hashlib
+        tdir = os.path.join(d, "treatment")                      # the method's treatment: never used when a variant is set
+        rel = f"skills/{driver.SKILL_NAME}/SKILL.md"
+        os.makedirs(os.path.join(tdir, os.path.dirname(rel)))
+        with open(os.path.join(tdir, rel), "w") as fh:
+            fh.write("method\n")
+        with open(os.path.join(tdir, "SHA256SUMS"), "w") as fh:
+            fh.write(hashlib.sha256(open(os.path.join(tdir, rel), "rb").read()).hexdigest() + "  " + rel + "\n")
+        cfg = {"paths": {"runs_root": os.path.join(d, "runs"), "treatment_dir": tdir}}
+        if on_variant:
+            cfg["paths"]["on_variant"] = VariantTest._variant(d, {"brief.txt": "Keep the existing contract.\n"})
+        return cfg
+
+    def _brief_and_files(self, cfg, arm, variant=None, run_id="abc123"):
+        run = driver.Run(cfg, run_id)
+        files = driver.write_config_dir(cfg, run, arm, variant)["treatment_files"]
+        return driver.render_brief(cfg, run, arm, "12:00", variant=variant), files, run
+
+    def _sentence(self):
+        return open(os.path.join(driver.harness_root(), "briefs", "on-sentence.txt")).read().strip()
+
+    def test_on_with_a_variant_gets_the_variant_and_not_the_method(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self._setup(d, on_variant=True)
+            on, files, run = self._brief_and_files(cfg, "ON")
+            self.assertIn("\n\nKeep the existing contract.", on)
+            self.assertNotIn(self._sentence(), on)
+            self.assertNotIn(driver.SKILL_NAME, on)
+            self.assertEqual(files, [])
+            self.assertFalse(os.path.exists(os.path.join(run.config, "skills")))
+            # ON's brief is byte-identical to a screening OFF run of the same variant (same run folder)
+            off_v, _, _ = self._brief_and_files(cfg, "OFF", variant=cfg["paths"]["on_variant"])
+            self.assertEqual(on, off_v)
+            # OFF is untouched by the ON variant
+            off, off_files, _ = self._brief_and_files(cfg, "OFF")
+            self.assertNotIn("Keep the existing contract.", off)
+            self.assertEqual(off_files, [])
+
+    def test_without_a_variant_the_registered_arms_are_unchanged(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self._setup(d, on_variant=False)
+            on, files, _ = self._brief_and_files(cfg, "ON")
+            off, _, _ = self._brief_and_files(cfg, "OFF")
+            self.assertEqual(on, off.replace("Do it in this checkout.", "Do it in this checkout. " + self._sentence(), 1))
+            self.assertEqual(files, [f"skills/{driver.SKILL_NAME}/SKILL.md"])
+
+    def test_a_changed_on_variant_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self._setup(d, on_variant=True)
+            with open(os.path.join(cfg["paths"]["on_variant"], "brief.txt"), "a") as fh:
+                fh.write("edited\n")
+            with self.assertRaises(driver.repo_setup.SetupError):
+                self._brief_and_files(cfg, "ON")
+
+    def test_on_installs_the_variants_claude_md_and_skills_exactly_as_screening_does(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self._setup(d, on_variant=False)
+            cfg["paths"]["on_variant"] = VariantTest._variant(d, {
+                "brief.txt": "Keep the existing contract.\n", "CLAUDE.md": "rule\n",
+                "skills/keep-contract/SKILL.md": "---\nname: keep-contract\n---\n", "skills/keep-contract/check.py": "x\n"})
+            on, on_files, on_run = self._brief_and_files(cfg, "ON", run_id="aaa111")
+            scr, scr_files, scr_run = self._brief_and_files(cfg, "OFF", variant=cfg["paths"]["on_variant"], run_id="bbb222")
+            self.assertEqual(sorted(on_files), ["CLAUDE.md", "skills/keep-contract/SKILL.md", "skills/keep-contract/check.py"])
+            self.assertEqual(on_files, scr_files)
+
+            def tree(root):                  # CLAUDE.md and the skills/ tree: what a variant can install
+                out = []
+                for dp, _, fs in os.walk(root):
+                    for f in fs:
+                        rel = os.path.relpath(os.path.join(dp, f), root)
+                        if rel == "CLAUDE.md" or rel.startswith("skills/"):
+                            with open(os.path.join(dp, f), "rb") as fh:
+                                out.append((rel, fh.read()))
+                return sorted(out)
+            self.assertEqual(tree(on_run.config), tree(scr_run.config))
+            self.assertFalse(os.path.exists(os.path.join(on_run.config, "skills", driver.SKILL_NAME)))
+            self.assertEqual(on.replace("aaa111", "bbb222"), scr)
+            # OFF (no --variant) gets none of it
+            off, off_files, off_run = self._brief_and_files(cfg, "OFF", run_id="ccc333")
+            self.assertEqual(off_files, [])
+            self.assertEqual(tree(off_run.config), [])
+            self.assertNotIn("Keep the existing contract.", off)
+
+    def test_a_bad_or_empty_on_variant_is_a_config_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self._setup(d, on_variant=False)
+            cfg["paths"]["on_variant"] = os.path.join(d, "missing")
+            with self.assertRaises(driver.ConfigError):
+                driver.on_variant(cfg)
+            with self.assertRaises(driver.ConfigError):
+                driver.on_variant_sums(cfg)
+            p = os.path.join(d, "c.json")
+            with open(p, "w") as fh:
+                json.dump({"paths": {"on_variant": ""}}, fh)
+            with self.assertRaises(driver.ConfigError):
+                driver.load_config(p)
+            self.assertIsNone(driver.on_variant({"paths": {"on_variant": None}}))
+            self.assertIsNone(driver.on_variant_sums({"paths": {"on_variant": None}}))
+
+    def test_a_changed_on_variant_stops_every_run_alike(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = self._setup(d, on_variant=True)
+            self.assertEqual(len(driver.on_variant_sums(cfg)), 64)
+            with open(os.path.join(cfg["paths"]["on_variant"], "brief.txt"), "a") as fh:
+                fh.write("edited\n")
+            with self.assertRaises(driver.ConfigError):        # raised in run_one before the arm matters
+                driver.on_variant_sums(cfg)

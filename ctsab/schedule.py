@@ -133,9 +133,12 @@ def hashes(cfg: dict) -> dict:
         if os.path.isdir(os.path.join(os.path.dirname(p["manifest"]), "statements")) else None,
         "sealed_arm_key": sha256_file(p["arm_key"]) if os.path.exists(p["arm_key"]) else None,
         "treatment_SHA256SUMS": sha256_file(os.path.join(p["treatment_dir"], "SHA256SUMS")),
+        "on_variant_SHA256SUMS": sha256_file(os.path.join(p["on_variant"], "SHA256SUMS")) if p.get("on_variant") else None,
         "oracle_validation": sha256_file(p["oracle_validation"])
         if p.get("oracle_validation") and os.path.exists(p["oracle_validation"]) else None,
     }
+    if p.get("on_variant"):                  # pre-registration 2: the code that installs and renders ON's variant
+        out["ctsab/driver.py"] = sha256_file(os.path.join(root, "ctsab", "driver.py"))
     for rel in ("ctsab/analysis.py", "ctsab/stats.py", "briefs/brief.tmpl.md", "briefs/on-sentence.txt",
                 "graders/readiness.md", "graders/two-places.md", "hooks/guard.py", "sandbox/arm.sb.tmpl",
                 "config/markers.txt", "config/scrub-words.txt", "ctsab/freeze.py", "ctsab/oracle.py",
