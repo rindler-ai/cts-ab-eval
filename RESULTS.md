@@ -78,6 +78,15 @@ ON processed 120.9 million tokens per resolved task, OFF 20.6 million: **5.86x. 
 4. **The account ceiling never stopped the queue.** Account use per 10 minutes is in [results/account-usage.log](results/account-usage.log) (the week reset at 06:00Z on 12-11).
 5. **The host** was the one dedicated EC2 Mac declared in section 6, released after the copy-back. Before the main run its oracle validation was 24 of 24 identical to the freeze, and the canary passed on its third attempt (section 10).
 
+## Corrections, 2026-12-13
+
+Found while preparing [pre-registration 2](PREREG-2.md). None changes the primary result or its class.
+
+- **The blind check of failed oracles did not run.** PREREG §7 says every failed oracle also gets one blind check for correct work it rejected (reported, never changing the primary). It was never implemented, and this report did not say so.
+- **The manipulation checks were not reported.** PREREG §7 lists two as descriptive. The first (ON opened the skill before its first edit) was recorded in each run's record by the driver but never tallied or reported here. The second (a failing test before the first product edit) was never implemented.
+- **The queue was not published.** PREREG §11 says `tools/main_run.py` (sha256 `fe55f8cf…`) would be published with the results. That version holds a private home path, so it stays private; its hash is as signed.
+- **The skill was not published.** PREREG §4 says the skill's text is published with the results if its co-author agrees, otherwise a one-page summary of it. Neither has been published yet. The summary (or the text, with that agreement) will be published with pre-registration 2's results.
+
 ## Check it yourself
 
 - [results/arm-key.json](results/arm-key.json) is the sealed key. Its sha256, `95332c546abfde404a78dd45385f88e7923f0545b224f763f18de4e9d851d879`, is the one in PREREG section 2.
