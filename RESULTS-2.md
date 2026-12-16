@@ -166,7 +166,9 @@ Each arm has two final runs per task. "Fixed" counts the runs whose hidden tests
 
 PREREG-2 §10 lists every variant screened before this run, with its resolved attempts per task and the rule that kept or dropped it. `v1-contract` passed all four rules. `v2-checklist-review` was dropped. `v3-contract-review` was not run. `v4-two-attempts` and `v4b-two-attempts-wait` were stopped before they could be judged. That table stands as signed. Screening ran on used tasks and was not blind, so only this run's estimate is the result.
 
-As the founder chose on 2026-12-15, S4b (`v4b-two-attempts-wait`) resumes on account 2 after this run, to finish the 18 of its 22 runs that remain. It is exploratory, as all of screening was, and it does not change this result. Its canary on account 2 started at 04:59Z on 12-16. Its runs and verdict will be added to this section when it ends.
+As the founder chose on 2026-12-15, S4b (`v4b-two-attempts-wait`) resumed on account 2 after this run, to finish the 18 of its 22 runs that remained. It is exploratory, as all of screening was, and it does not change this result. Account 2's canary passed on its first attempt (2026-12-16 05:07Z). The 18 runs ran from 05:15Z to 13:23Z, all graded, with no infrastructure failure, leak flag or rerun.
+
+**Update, 2026-12-16: with all 22 runs, `v4b-two-attempts-wait` passes the screening rule.** Counted targets (rule 1 needs 2 of the 4): T02 1 of 2, T22 1 of 2, T06 0 of 2, T11 0 of 2 (plain OFF 0 of 3 on each). T17: 2 of 2. Guards: T12 2 of 2, T15 2 of 2, T21 1 of 2, T23 2 of 2. Median tokens: 1.57x plain OFF's. It reaches the same two counted targets as `v1-contract`, in fewer of their attempts (2 of 4, against 4 of 4), at about twice v1's tokens (v1: 0.76x). v1 showed no large benefit in this run, where OFF resolved 78.2% of its runs. The founder chose on 2026-12-16 to stop the search here: v4b is not confirmed.
 
 ## Check it yourself
 
