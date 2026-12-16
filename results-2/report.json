@@ -1,0 +1,167 @@
+{
+  "descriptive": {
+    "blinding": {
+      "compromised": false,
+      "grader_1": {
+        "compromised": false,
+        "correct": 0,
+        "decided": 0,
+        "rate": null,
+        "wilson_hi": null,
+        "wilson_lo": null
+      },
+      "grader_2": {
+        "compromised": false,
+        "correct": 0,
+        "decided": 0,
+        "rate": null,
+        "wilson_hi": null,
+        "wilson_lo": null
+      }
+    },
+    "cross_surface": {
+      "OFF": {
+        "passed": 0,
+        "rows": 0
+      },
+      "ON": {
+        "passed": 0,
+        "rows": 0
+      }
+    },
+    "leak_hits_off": 2,
+    "merge_readiness": {
+      "hi": null,
+      "lo": null,
+      "mean": null,
+      "n_tasks": 0,
+      "p_method": "none",
+      "p_sign_flip": null
+    },
+    "p2p_regression_rate": {
+      "OFF": 0.038461538461538464,
+      "ON": 0.01282051282051282
+    },
+    "pause_hits": 0,
+    "readiness_weighted_kappa": null,
+    "redeclared": {
+      "OFF": 0,
+      "ON": 0
+    },
+    "wall_hit_rate": {
+      "OFF": 0.0,
+      "ON": 0.0
+    }
+  },
+  "dropped_tasks": [],
+  "fleet_rule": {
+    "action": "no change from this rule",
+    "basis": "tokens per resolved task",
+    "cost_per_resolved": {
+      "OFF": {
+        "per_resolved": 31314852.01639344,
+        "resolved": 61,
+        "tokens": 1910205973
+      },
+      "ON": {
+        "per_resolved": 33328970.05263158,
+        "resolved": 57,
+        "tokens": 1899751293
+      }
+    },
+    "ratio": 1.064318299674025,
+    "threshold": 1.3,
+    "triggered": false
+  },
+  "n_planned": 39,
+  "n_tasks": 39,
+  "primary": {
+    "class": "NO LARGE BENEFIT",
+    "hi": 2.115396057521235,
+    "lo": -12.371806313931492,
+    "mean": -5.128205128205128,
+    "n_tasks": 39,
+    "p_method": "exact (dynamic programming)",
+    "p_sign_flip": 0.3125,
+    "resolve_rate": {
+      "OFF": 78.2051282051282,
+      "ON": 73.07692307692307
+    },
+    "underpowered_note": false
+  },
+  "runs": {
+    "OFF": 78,
+    "ON": 78
+  },
+  "secondary": {
+    "false_completion": {
+      "hi": 12.371806313931492,
+      "lo": -2.115396057521235,
+      "mean": 5.128205128205128,
+      "n_tasks": 39,
+      "p_holm": 0.6075069624651876,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.3125
+    },
+    "log_tokens": {
+      "hi": 0.04450458603131452,
+      "lo": -0.13902932860555212,
+      "mean": -0.0472623712871188,
+      "n_tasks": 39,
+      "p_holm": 0.6075069624651876,
+      "p_method": "Monte Carlo 200000 flips, seed 0",
+      "p_sign_flip": 0.3037534812325938,
+      "ratio": 0.9538371052880341,
+      "ratio_hi": 1.0455097714400126,
+      "ratio_lo": 0.8702025062579316
+    },
+    "two_places": {
+      "hi": null,
+      "kappa": null,
+      "lo": null,
+      "mean": null,
+      "n_tasks": 0,
+      "p_holm": null,
+      "p_method": "none",
+      "p_sign_flip": null,
+      "unreliable": true
+    }
+  },
+  "sensitivity": {
+    "leak_or_pause_out": {
+      "class": "NO LARGE BENEFIT",
+      "hi": 2.7786324350822857,
+      "lo": -8.184037840487692,
+      "mean": -2.7027027027027026,
+      "n_tasks": 37,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.625
+    },
+    "missing_symbol_out": {
+      "class": "NO LARGE BENEFIT",
+      "hi": 2.1749501937154916,
+      "lo": -12.701265983189176,
+      "mean": -5.263157894736842,
+      "n_tasks": 38,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.3125
+    },
+    "strict_3_of_3": {
+      "class": "NO LARGE BENEFIT",
+      "hi": 2.115396057521235,
+      "lo": -12.371806313931492,
+      "mean": -5.128205128205128,
+      "n_tasks": 39,
+      "p_method": "exact (dynamic programming)",
+      "p_sign_flip": 0.3125
+    }
+  },
+  "strata": {
+    "parallel-copies": {
+      "n_tasks": 0
+    },
+    "two-paths": {
+      "n_tasks": 0
+    }
+  }
+}

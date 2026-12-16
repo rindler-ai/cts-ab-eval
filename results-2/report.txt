@@ -1,0 +1,24 @@
+PRIMARY: hidden-test resolve rate, ON minus OFF (points)
+  tasks 39 of 39 planned; runs ON 78, OFF 78; dropped none
+  resolve rate ON 73.1%  OFF 78.2%
+  difference -5.1 points, 95% CI [-12.4, +2.1], sign-flip p = 0.3125 (exact (dynamic programming))
+  CLASS: NO LARGE BENEFIT
+  stratum 'two-paths': n=0 diff n/a [n/a, n/a]
+  stratum 'parallel-copies': n=0 diff n/a [n/a, n/a]
+SENSITIVITY
+  strict_3_of_3: n=39 diff -5.1 [-12.4, +2.1] -> NO LARGE BENEFIT
+  missing_symbol_out: n=38 diff -5.3 [-12.7, +2.2] -> NO LARGE BENEFIT
+  leak_or_pause_out: n=37 diff -2.7 [-8.2, +2.8] -> NO LARGE BENEFIT
+SECONDARY (Holm over three)
+  two_places: diff n/a points [n/a, n/a], p n/a, Holm n/a; grader kappa n/a (UNRELIABLE)
+  false_completion: diff +5.1 points [-2.1, +12.4], p 0.3125, Holm 0.6075
+  log_tokens: diff -0.047 log ratio [-0.139, +0.045], p 0.3038, Holm 0.6075; ON/OFF tokens x0.95 [0.87, 1.05]
+DESCRIPTIVE
+  merge readiness (0-10) diff n/a [n/a, n/a]; weighted kappa n/a
+  oracle build failed on a name the agent's own tests redeclared: ON 0 OFF 0
+  cross-surface rows passed (not in the primary): ON 0/0 OFF 0/0
+  regressions ON 0.01 OFF 0.04; wall hits ON 0.00 OFF 0.00; OFF leak hits 2; pause hits 0
+  blinding grader_1: 0/0 decided guesses right
+  blinding grader_2: 0/0 decided guesses right
+FLEET RULE (not YES and ON >= 1.3x tokens per resolved task)
+  ON 3.333e+07 vs OFF 3.131e+07 tokens per resolved (tokens per resolved task); ratio +1.06 -> not triggered: no change from this rule

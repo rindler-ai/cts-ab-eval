@@ -1,0 +1,13 @@
+base OFF 40 pct; R=1000 per cell; class share and median CI half-width (points)
+sd 1.5 n 40 x1 | eff+0: YES 1% NLB 52% hw 18.5 | eff+20: YES 56% NLB 2% hw 18.8 | eff+30: YES 90% NLB 0% hw 18.4
+sd 1.5 n 40 x2 | eff+0: YES 2% NLB 83% hw 13.2 | eff+20: YES 84% NLB 3% hw 13.2 | eff+30: YES 100% NLB 0% hw 13.1
+sd 1.5 n 50 x1 | eff+0: YES 1% NLB 65% hw 16.5 | eff+20: YES 64% NLB 3% hw 16.7 | eff+30: YES 94% NLB 0% hw 16.3
+sd 1.5 n 50 x2 | eff+0: YES 2% NLB 90% hw 11.6 | eff+20: YES 92% NLB 2% hw 11.9 | eff+30: YES 100% NLB 0% hw 11.8
+sd 1.5 n 60 x1 | eff+0: YES 3% NLB 72% hw 15.0 | eff+20: YES 74% NLB 2% hw 15.1 | eff+30: YES 98% NLB 0% hw 14.9
+sd 1.5 n 60 x2 | eff+0: YES 2% NLB 94% hw 10.6 | eff+20: YES 95% NLB 2% hw 10.8 | eff+30: YES 100% NLB 0% hw 10.7
+sd 3.0 n 40 x1 | eff+0: YES 2% NLB 74% hw 14.8 | eff+20: YES 72% NLB 4% hw 15.4 | eff+30: YES 97% NLB 0% hw 16.0
+sd 3.0 n 40 x2 | eff+0: YES 2% NLB 93% hw 10.5 | eff+20: YES 95% NLB 2% hw 11.4 | eff+30: YES 100% NLB 0% hw 12.2
+sd 3.0 n 50 x1 | eff+0: YES 3% NLB 81% hw 13.4 | eff+20: YES 80% NLB 2% hw 14.1 | eff+30: YES 99% NLB 0% hw 14.2
+sd 3.0 n 50 x2 | eff+0: YES 3% NLB 94% hw 9.5 | eff+20: YES 98% NLB 1% hw 10.3 | eff+30: YES 100% NLB 0% hw 10.9
+sd 3.0 n 60 x1 | eff+0: YES 2% NLB 86% hw 12.1 | eff+20: YES 90% NLB 2% hw 12.7 | eff+30: YES 100% NLB 0% hw 12.9
+sd 3.0 n 60 x2 | eff+0: YES 3% NLB 94% hw 8.5 | eff+20: YES 99% NLB 1% hw 9.3 | eff+30: YES 100% NLB 0% hw 9.9
